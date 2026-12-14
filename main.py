@@ -56,7 +56,6 @@ def scenario_ageing():
     sw1.table.dump()
 
 
-# TODO: implement scenarios extended-lan, mobility, mac-spoofing, and broadcast-storm
 @register_scenario("extended-lan")
 def extended_lan():
     """
@@ -131,6 +130,10 @@ def mobility():
       met à jour son entrée. C'est ce que montre le scénario.
     - Expiration : sans trafic de PC2, l'entrée disparaît après 20 s. PC2
       redevient inconnu, la trame suivante est inondée et atteint PC2.
+    - Câble débranché : un vrai switch efface les entrées d'un port quand
+      on débranche son câble. PC2 redevient inconnu, la trame est inondée
+      et atteint PC2. Ce simulateur ne le fait pas, c'est pour ça que la
+      trame "lost" est perdue ici.
 
     """
     sw1 = Switch("SW1", num_ports=4)
@@ -228,8 +231,6 @@ def broadcast_storm():
        que par des inondations, qui bouclent et corrompent les tables. Le
        problème touche donc aussi l'unicast en pratique.
 
-    Solution réelle : le protocole Spanning Tree (STP) désactive certains
-    liens redondants pour obtenir un arbre sans boucle.
     """
     sw1 = Switch("SW1", num_ports=3)
     sw2 = Switch("SW2", num_ports=3)

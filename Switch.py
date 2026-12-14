@@ -99,7 +99,6 @@ class Switch:
 
         self.log(f"receives {frame} on port {in_port}")
 
-        # TODO: complete switching logic (learning, forwarding, filtering, flooding)
         self.learn(frame.src,in_port)
         if (frame.dst.is_broadcast()):
             self.log("BROADCAST")
